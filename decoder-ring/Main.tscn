@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bwab5rf2oseve"]
+
+[ext_resource type="PackedScene" uid="uid://dkrqgiggv2k5" path="res://Ring1.tscn" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://w62dje8epoic" path="res://Main.gd" id="1_uu6xs"]
+[ext_resource type="Texture2D" uid="uid://dhkvem5p6ahyo" path="res://BG_4fr.png" id="2_fos0i"]
+[ext_resource type="AudioStream" uid="uid://dkejub3e6l7a5" path="res://switch_007.ogg" id="4_cm0pq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dxm6"]
+atlas = ExtResource("2_fos0i")
+region = Rect2(0, 0, 300, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgr22"]
+atlas = ExtResource("2_fos0i")
+region = Rect2(300, 0, 300, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_trn2v"]
+atlas = ExtResource("2_fos0i")
+region = Rect2(600, 0, 300, 400)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03owx"]
+atlas = ExtResource("2_fos0i")
+region = Rect2(900, 0, 300, 400)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wkp8b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dxm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgr22")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_trn2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_03owx")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=194731237]
+script = ExtResource("1_uu6xs")
+
+[node name="ColorRect" type="AnimatedSprite2D" parent="." unique_id=1430284208]
+position = Vector2(150, 200)
+sprite_frames = SubResource("SpriteFrames_wkp8b")
+autoplay = "default"
+frame_progress = 0.58374757
+
+[node name="Ring1" parent="." unique_id=874356437 instance=ExtResource("1_glv2v")]
+position = Vector2(151, 200)
+letter_1 = "W"
+letter_2 = "D"
+letter_3 = "B"
+letter_4 = "S"
+letter_5 = "A"
+
+[node name="Ring2" parent="." unique_id=794474614 instance=ExtResource("1_glv2v")]
+position = Vector2(151, 200)
+ring_number = 2
+letter_radius = 92
+letter_1 = "R"
+letter_2 = "O"
+letter_3 = "A"
+letter_4 = "H"
+letter_5 = "L"
+
+[node name="Ring3" parent="." unique_id=1361546704 instance=ExtResource("1_glv2v")]
+position = Vector2(151, 200)
+ring_number = 3
+letter_radius = 68
+letter_1 = "I"
+letter_2 = "G"
+letter_3 = "G"
+letter_4 = "O"
+letter_5 = "I"
+
+[node name="Ring4" parent="." unique_id=201940059 instance=ExtResource("1_glv2v")]
+position = Vector2(151, 200)
+ring_number = 4
+letter_radius = 44
+letter_2 = "G"
+letter_3 = "E"
+letter_4 = "R"
+letter_5 = "V"
+
+[node name="TickSound" type="AudioStreamPlayer2D" parent="." unique_id=51443805]
+stream = ExtResource("4_cm0pq")
